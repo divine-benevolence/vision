@@ -1,7 +1,7 @@
 title: "Computer Vision — The Complete Guide"
 description: "From Pixels to Predictions: Understanding, building, and deploying ML-based computer vision systems. A comprehensive reference for practitioners and researchers."
 baseurl: "/vision"
-url: "https://karam-nus.github.io"
+url: "https://divine-benevolence.github.io"
 
 markdown: kramdown
 highlighter: rouge
