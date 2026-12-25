@@ -796,11 +796,11 @@ The **ImageNet Large Scale Visual Recognition Challenge (ILSVRC)** ran from 2010
 | Year | Model | Top-1 (%) | Top-5 (%) | Params (M) | GFLOPs | Key Innovation |
 |---|---|---|---|---|---|---|
 | 2012 | AlexNet | 56.5 | 80.3 | 61 | 0.7 | Deep CNN on GPU, ReLU, Dropout |
-| 2014 | VGGNet-16 | 71.3 | 89.9 | 138 | 15.5 | Very deep 3×3 conv stacks |
+| 2014 | VGGNet-16 | 71.6 | 90.4 | 138 | 15.5 | Very deep 3×3 conv stacks |
 | 2015 | ResNet-50 | 76.1 | 92.9 | 25 | 4.1 | Residual connections, skip links |
-| 2017 | SENet-154 | 82.7 | 96.2 | 146 | 20.8 | Channel squeeze-excitation |
+| 2017 | SENet-154 | 81.3 | 95.5 | 115 | 20.8 | Channel squeeze-excitation |
 | 2020 | EfficientNet-B7 | 84.3 | 97.0 | 66 | 37.0 | NAS compound scaling |
-| 2021 | ViT-L/16 | 87.1 | 98.1 | 307 | 190 | Pure transformer, no convolutions |
+| 2021 | ViT-L/16 (AugReg recipe) | 87.1 | 98.1 | 307 | 190 | Pure transformer, no convolutions |
 | 2022 | ConvNeXt-XL | 87.8 | 98.2 | 350 | 179 | Modernized pure ConvNet |
 | 2022 | Swin-L | 87.3 | 98.2 | 197 | 103 | Hierarchical shifted-window ViT |
 | 2023 | DINOv2 ViT-G | 86.5 | — | 1100 | 750 | Self-supervised LVD-142M pretraining |
@@ -809,13 +809,13 @@ The jump from AlexNet (2012, 56.5%) to ResNet (2015, 76.1%) in just 3 years was 
 
 ### Beyond Standard ImageNet
 
-As models saturated the benchmark (approaching human-level accuracy at ~80%), the community introduced harder evaluation settings:
+As models saturated the benchmark (top-5 error fell below the ~5% estimated for a careful human), the community introduced harder evaluation settings:
 
 | Benchmark | Description | Challenge |
 |---|---|---|
 | **CIFAR-10 / CIFAR-100** | 32×32 images, 10/100 classes | Low resolution, diverse classes |
 | **ObjectNet** | Controlled viewpoint/background variation | Out-of-distribution robustness |
-| **ImageNet-C** | 75 corruption types (noise, blur, weather) | Corruption robustness (mCE metric) |
+| **ImageNet-C** | 15 corruption types (noise, blur, weather, digital) × 5 severities | Corruption robustness (mCE metric) |
 | **ImageNet-A** | Naturally adversarial images | Texture bias, overconfidence |
 | **ImageNet-R** | Renditions (art, cartoons, sketches) | Domain generalization |
 | **ImageNet-Sketch** | Sketch images of ImageNet classes | Shape-bias vs. texture-bias |

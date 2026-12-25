@@ -34,11 +34,11 @@ title: "Chapter 32 — Datasets"
 
 ## Anomaly Detection Datasets
 
-> **Planned content:** MVTec AD: 5354 train (normal only) + 1725 test (normal + anomaly), 15 categories. VisA: 10,821 images, 12 objects, multi-class. MPDD (metal parts). DAGM (texture). BeanTech Anomaly Detection Dataset (BTAD).
+> **Planned content:** MVTec AD: 3629 train (normal only) + 1725 test (normal + anomaly), 15 categories. VisA: 10,821 images, 12 objects, multi-class. MPDD (metal parts). DAGM (texture). BeanTech Anomaly Detection Dataset (BTAD).
 
 ## Depth and 3D Datasets
 
-> **Planned content:** KITTI: 7481 stereo training images + LiDAR, outdoor driving. NYU-Depth v2: 1449 RGB-D indoor frames, 40 classes. ScanNet: 2.5M frames, 1513 scenes, 3D meshes. 7-Scenes: RGB-D relocalization. Waymo Open Dataset: 200K LiDAR scenes. nuScenes: 1000 driving scenes, 6 cameras + LiDAR + radar.
+> **Planned content:** KITTI: 7481 stereo training images + LiDAR, outdoor driving. NYU-Depth v2: 1449 RGB-D indoor frames, 40 classes. ScanNet: 2.5M frames, 1513 scenes, 3D meshes. 7-Scenes: RGB-D relocalization. Waymo Open Dataset: 200K LiDAR frames. nuScenes: 1000 driving scenes, 6 cameras + LiDAR + radar.
 
 ## Video Datasets
 
@@ -46,11 +46,11 @@ title: "Chapter 32 — Datasets"
 
 ## OCR and Document Datasets
 
-> **Planned content:** ICDAR 2015/2017/2019: scene text detection and recognition competitions. TextOCR: 900K annotated words from Open Images. Total-Text: curved text. FUNSD: form understanding. DocVQA: document visual question answering. PubLayNet: 1M scientific document pages.
+> **Planned content:** ICDAR 2015/2017/2019: scene text detection and recognition competitions. TextOCR: 900K annotated words from Open Images. Total-Text: curved text. FUNSD: form understanding. DocVQA: document visual question answering. PubLayNet: 360K scientific document pages.
 
 ## Medical Imaging Datasets
 
-> **Planned content:** ChestX-ray14: 112K X-rays, 14 pathology labels. MIMIC-CXR: 227K X-rays + radiology reports. BraTS: multimodal brain tumor segmentation. LIDC-IDRI: lung nodule detection. ISIC: skin lesion classification. Camelyon16/17: computational pathology (lymph node metastases).
+> **Planned content:** ChestX-ray14: 112K X-rays, 14 pathology labels. MIMIC-CXR: 377K X-rays from 227K studies + radiology reports. BraTS: multimodal brain tumor segmentation. LIDC-IDRI: lung nodule detection. ISIC: skin lesion classification. Camelyon16/17: computational pathology (lymph node metastases).
 
 **Next: [Chapter 33 — Data Augmentation →](./33_data_augmentation.md)**
 

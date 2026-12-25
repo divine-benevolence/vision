@@ -10,7 +10,7 @@ title: "Chapter 18 — Classification Architectures"
 
 ## AlexNet and the Deep Learning Revolution (2012)
 
-> **Planned content:** 5 conv layers + 3 FC layers, ReLU, dropout, data augmentation, GPU training. Why it was revolutionary: 10.8% top-5 error vs. 25.8% for runner-up on ImageNet 2012. Local response normalization. Landmark paper anatomy.
+> **Planned content:** 5 conv layers + 3 FC layers, ReLU, dropout, data augmentation, GPU training. Why it was revolutionary: 15.3% top-5 error vs. 26.2% for runner-up on ImageNet 2012. Local response normalization. Landmark paper anatomy.
 
 > **📊 Planned diagram:** AlexNet architecture with tensor shapes — `[B, 3, 227, 227]` → 5 conv blocks → `[B, 256, 6, 6]` → flatten → 3 FC → `[B, 1000]`.
 

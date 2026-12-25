@@ -184,7 +184,7 @@ flowchart LR
 
 CondInst generates **dynamic convolutional filters** conditioned on each instance's features. The controller head outputs the weights of a small FCN that is then applied to segmentation features.
 
-- Per-instance: predict filter weights (e.g., three 3×3 conv layers = 169 weight values)
+- Per-instance: predict filter weights (e.g., three 1×1 conv layers with 8 channels = 169 values)
 - Apply these dynamic filters to a shared feature map
 - Result: per-instance mask at full resolution
 - No prototypes needed; cleaner boundary handling
@@ -203,10 +203,10 @@ SOLO (Segmenting Objects by Locations) assigns each grid cell to predict the mas
 | Method | Mask AP (COCO) | FPS | Notes |
 |---|---|---|---|
 | Mask R-CNN (ResNet-50-FPN) | 34.6 | 8.6 | Two-stage baseline |
-| YOLACT (ResNet-101) | 31.2 | 33.5 | Fast one-stage |
+| YOLACT (ResNet-101) | 29.8 | 33.5 | Fast one-stage |
 | CondInst (ResNet-50) | 35.9 | 18.0 | Dynamic filters |
 | SOLOv2 (ResNet-101) | 39.7 | 10.4 | Kernel prediction |
-| Mask2Former (Swin-L) | 54.1 | 3.5 | Query-based SOTA |
+| Mask2Former (Swin-L) | 50.1 | 3.5 | Query-based SOTA |
 
 ---
 
@@ -239,7 +239,7 @@ where $M_{ij} = 0$ if pixel $j$ is in query $i$'s predicted region, else $-\inft
 
 This forces each query to specialize on one instance, preventing "attention collapse" where all queries attend to the same salient region.
 
-**Performance**: Mask2Former with Swin-L backbone achieves 57.8 PQ on COCO panoptic, 54.1 mask AP on COCO instance, 57.7 mIoU on ADE20K semantic.
+**Performance**: Mask2Former with Swin-L backbone achieves 57.8 PQ on COCO panoptic, 50.1 mask AP on COCO instance, 57.7 mIoU on ADE20K semantic.
 
 ### OneFormer (2022)
 
@@ -277,8 +277,8 @@ $$PQ = \underbrace{\frac{\sum_{(p,g) \in TP} \text{IoU}(p,g)}{|TP|}}_{\text{SQ: 
 |---|---|---|---|
 | Panoptic FPN | 40.9 | 37.5 | First panoptic model |
 | Panoptic DeepLab | 43.9 | — | Bottom-up approach |
-| Mask2Former (Swin-L) | 57.8 | 54.1 | Query-based SOTA |
-| OneFormer (ConvNeXt-XL) | 60.1 | 55.4 | Task-conditioned |
+| Mask2Former (Swin-L) | 57.8 | 50.1 | Query-based SOTA |
+| OneFormer (DiNAT-L) | 58.0 | 49.2 | Task-conditioned |
 
 ---
 

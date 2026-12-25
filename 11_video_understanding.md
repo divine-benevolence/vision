@@ -10,7 +10,7 @@ title: "Chapter 11 — Video Understanding"
 
 ## Video as a Tensor
 
-> **Planned content:** Video tensor: `[B, T, C, H, W]` or `[B, C, T, H, W]`. Storage formats (mp4, avi, frames on disk). Temporal sampling strategies (uniform, dense, stride). Frame rate and duration. Memory constraints: a 10-second 1080p clip at 30fps is ~1.5GB raw.
+> **Planned content:** Video tensor: `[B, T, C, H, W]` or `[B, C, T, H, W]`. Storage formats (mp4, avi, frames on disk). Temporal sampling strategies (uniform, dense, stride). Frame rate and duration. Memory constraints: a 10-second 1080p clip at 30fps is ~1.9GB raw.
 
 > **📊 Planned diagram:** Video tensor decomposition — temporal slices, showing `[T, C, H, W]` structure with time as the 4th axis.
 

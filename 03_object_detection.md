@@ -92,9 +92,9 @@ The dominant architectural dichotomy in detection is between **two-stage** metho
 
 **SSD (2016)**: Multi-scale predictions from different feature map levels (similar to FPN). Uses anchor boxes at each scale. Achieves better small-object accuracy than YOLOv1.
 
-**RetinaNet (2017)**: Single-scale FPN-based detector with Focal Loss to solve class imbalance. First single-stage detector to match Faster R-CNN accuracy.
+**RetinaNet (2017)**: Single-stage FPN-based detector with Focal Loss to solve class imbalance. First single-stage detector to match Faster R-CNN accuracy.
 
-**YOLOv8 (2023)**: Anchor-free, decoupled head (separate cls and reg branches), C2f CSP bottleneck backbone, SimOTA assignment. State-of-the-art real-time detection.
+**YOLOv8 (2023)**: Anchor-free, decoupled head (separate cls and reg branches), C2f CSP bottleneck backbone, task-aligned (TAL) assignment. State-of-the-art real-time detection.
 
 ### DETR: End-to-End Detection with Transformers
 
@@ -277,7 +277,7 @@ CIoU adds an aspect ratio consistency term $v$ that penalizes predictions with a
 | IoU | 0 (no signal) | Nothing beyond overlap | NMS threshold, evaluation |
 | GIoU | Non-zero | Non-overlapping area | Loss when boxes may be disjoint early training |
 | DIoU | Non-zero | Center distance | Fast convergence, also used in DIoU-NMS |
-| CIoU | Non-zero | Center distance + aspect ratio | Best box regression loss (YOLOv8, DINO) |
+| CIoU | Non-zero | Center distance + aspect ratio | The usual box regression loss of the YOLO family (YOLOv8) |
 | SIoU | Non-zero | Directional angle between centers | Some YOLO variants |
 
 ---
@@ -647,9 +647,9 @@ Suppose we have **1 class** ("cat"), **3 ground truth boxes**, and **5 predictio
 | P4 | 3 | 1 | 0.75 | 1.000 |
 | P5 | 3 | 2 | 0.60 | 1.000 |
 
-**AP** = area under the PR curve using all-points interpolation (COCO method):
+**AP** = area under the PR curve using 101-point interpolation (COCO method):
 
-$$AP = \sum_{r \in \{0, 0.01, 0.02, \ldots, 1.0\}} \max_{\tilde{r} \geq r} P(\tilde{r}) \cdot \Delta r$$
+$$AP = \frac{1}{101} \sum_{r \in \{0, 0.01, 0.02, \ldots, 1.0\}} \max_{\tilde{r} \geq r} P(\tilde{r})$$
 
 In this example, AP = 1.0 (perfect prediction for all 3 GT boxes).
 

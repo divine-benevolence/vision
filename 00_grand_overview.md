@@ -280,13 +280,13 @@ graph TD
 
 **Fine-grained classification** distinguishes sub-categories of a superordinate category: 200 bird species (CUB-200-2011), 196 car models (Stanford Cars), 102 flower types (Oxford 102 Flowers). These tasks are challenging because inter-class differences are subtle (beak shape, wing pattern) while intra-class variation is large (same species at different ages or in different poses).
 
-**Image retrieval** takes a query image and ranks a database of images by visual similarity. Modern systems use embedding-based retrieval: map images to unit vectors in a high-dimensional space, then retrieve by cosine similarity or approximate nearest neighbor search. Key datasets: Oxford Buildings (55 queries, 4,993 database images), Paris 6K, Google Landmarks v2.
+**Image retrieval** takes a query image and ranks a database of images by visual similarity. Modern systems use embedding-based retrieval: map images to unit vectors in a high-dimensional space, then retrieve by cosine similarity or approximate nearest neighbor search. Key datasets: Oxford Buildings (55 queries, 5,062 images), Paris 6K, Google Landmarks v2.
 
 **Scene recognition** classifies the type of place/environment (bedroom, highway, kitchen, office) rather than the objects within it. Places365 contains 365 scene categories with ~1.8M training images. Models must capture global layout and material context rather than individual objects.
 
 | Task | Key Dataset | Metric | SoTA (as of 2024) |
 |------|-------------|--------|-------------------|
-| Single-label classification | ImageNet-1K | Top-1 Acc | ~91% (ViT-22B, 2023) |
+| Single-label classification | ImageNet-1K | Top-1 Acc | ~91% (CoCa, 2022) |
 | Multi-label classification | MS-COCO | mAP | ~91% (ASL-based, 2021) |
 | Fine-grained (birds) | CUB-200-2011 | Top-1 Acc | ~92% (ViT-L fine-tuned, 2022) |
 | Scene recognition | Places365 | Top-1 Acc | ~61% (ConvNeXt-XL, 2022) |
@@ -482,8 +482,8 @@ The Transformer architecture (Vaswani et al., 2017) — originally designed for 
 |-----|-------|-------------|---------------------|
 | Classical | 1959–1998 | Rules + hand-craft | N/A |
 | Feature engineering | 1999–2011 | SIFT/HOG + SVM | ~70% (Bag of Words) |
-| Early deep learning | 2012–2014 | AlexNet/VGG | 74–76% top-1 |
-| Very deep CNNs | 2015–2018 | ResNet/DenseNet | 77–81% top-1 |
+| Early deep learning | 2012–2014 | AlexNet/VGG | 57–72% top-1 |
+| Very deep CNNs | 2015–2018 | ResNet/DenseNet | 76–81% top-1 |
 | Efficient CNNs | 2018–2020 | EfficientNet/RegNet | 83–85% top-1 |
 | ViT era | 2020–2022 | ViT/Swin/MAE | 87–90% top-1 |
 | Foundation models | 2022–present | CLIP/SAM/DINOv2 | 90–91% top-1 |
@@ -498,20 +498,20 @@ Benchmarks provide a standardized way to compare models. The two most important 
 
 | Model | Year | Params (M) | GFLOPs | Top-1 Acc (%) | Training data |
 |-------|------|-----------|--------|---------------|---------------|
-| AlexNet | 2012 | 61 | 0.7 | 63.3 | IN-1K |
-| VGG-16 | 2014 | 138 | 15.5 | 73.4 | IN-1K |
-| GoogLeNet | 2014 | 7 | 1.5 | 74.8 | IN-1K |
+| AlexNet | 2012 | 61 | 0.7 | 56.5 | IN-1K |
+| VGG-16 | 2014 | 138 | 15.5 | 71.6 | IN-1K |
+| GoogLeNet | 2014 | 7 | 1.5 | 69.8 | IN-1K |
 | ResNet-50 | 2015 | 25 | 4.1 | 76.1 | IN-1K |
 | ResNet-152 | 2015 | 60 | 11.6 | 78.3 | IN-1K |
 | DenseNet-201 | 2017 | 20 | 4.3 | 77.4 | IN-1K |
 | SENet-154 | 2017 | 116 | 20.8 | 81.3 | IN-1K |
 | EfficientNet-B7 | 2019 | 66 | 37.0 | 84.3 | IN-1K |
 | ViT-L/16 | 2020 | 307 | 190.7 | 85.2 | IN-21K+1K |
-| Swin-L | 2021 | 197 | 103.9 | 86.4 | IN-21K+1K |
-| ConvNeXt-XL | 2022 | 350 | 179 | 87.0 | IN-21K+1K |
+| Swin-L | 2021 | 197 | 103.9 | 87.3 | IN-21K+1K |
+| ConvNeXt-XL | 2022 | 350 | 179 | 87.8 | IN-21K+1K |
 | ViT-H/14 (MAE) | 2021 | 632 | 1245 | 87.8 | IN-1K |
 | EVA-02-L | 2023 | 304 | 362 | 89.6 | merged-38M |
-| ViT-22B | 2023 | 22,000 | —‡ | 90.9 | JFT-3B |
+| ViT-22B | 2023 | 22,000 | —‡ | 89.5 (frozen, linear probe) | JFT-4B |
 
 > **Note:** Top-1 accuracy above ~90% involves extremely large models trained on proprietary data. For practical use, 80–87% accuracy at <100M parameters is achievable. ‡GFLOPs for ViT-22B are not publicly disclosed by the authors.
 
@@ -546,7 +546,7 @@ graph LR
 |----------|----------|------|--------------|------------|
 | Faster R-CNN | ResNet-50-FPN | 2015 | 37.9 | 26 |
 | Mask R-CNN | ResNet-101-FPN | 2017 | 41.2 | 11 |
-| FCOS | ResNet-101-FPN | 2019 | 44.7 | 17 |
+| FCOS | ResNeXt-101-FPN | 2019 | 44.7 | 17 |
 | CenterNet | DLA-34 | 2019 | 37.4 | 52 |
 | YOLOv5-L | CSPDarkNet | 2020 | 48.7 | 71 |
 | DETR | ResNet-50 | 2020 | 42.0 | 28 |
@@ -569,7 +569,7 @@ Benchmarks compress complex trade-offs into single numbers. Before drawing concl
 
 ### Summary
 
-- ImageNet top-1 accuracy has improved from ~63% (AlexNet, 2012) to ~91% (ViT-22B, 2023), but meaningful improvements require much larger models and data.
+- ImageNet top-1 accuracy has improved from ~57% (AlexNet, 2012) to ~91% (CoCa, 2022), but meaningful improvements require much larger models and data.
 - COCO detection mAP has improved from ~22 (DPM, 2010) to ~66 (Co-DETR, 2023).
 - For most real-world tasks, mid-tier models (ResNet-50, EfficientNet-B4, YOLOv8-M) offer the best trade-off.
 
@@ -616,7 +616,7 @@ The history of CV is inseparable from the history of GPU computing. Understandin
 
 ### Compute Trends and the Scaling Law
 
-Training compute has roughly followed a **3.4× per year** growth rate since 2012 (Amodei & Hernandez, 2018). Key observations:
+The compute used in the largest training runs **doubled about every 3.4 months** from 2012 to 2018, roughly 10× per year (Amodei & Hernandez, 2018). Key observations:
 
 1. **Parameter count ≠ compute cost**: A MoE (Mixture of Experts) model with 600B parameters may activate only 10% of parameters per forward pass, with inference cost similar to a 60B dense model.
 

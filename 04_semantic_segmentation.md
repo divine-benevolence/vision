@@ -212,7 +212,7 @@ Each branch uses 256 output channels → 5 branches → 1280 channels → 1×1 c
 
 | Version | Year | Key contributions |
 |---|---|---|
-| DeepLab v1 | 2015 | Dilated conv (remove strides from ResNet), Dense CRF post-processing |
+| DeepLab v1 | 2015 | Dilated conv (remove strides from VGG-16), Dense CRF post-processing |
 | DeepLab v2 | 2017 | ASPP with rates {6, 12, 18, 24}, multi-scale inference |
 | DeepLab v3 | 2017 | Improved ASPP (rates {6,12,18} + global pooling), removed CRF |
 | DeepLab v3+ | 2018 | Lightweight decoder (stride-4 skip), Xception backbone |
@@ -476,6 +476,7 @@ Suppose we have 4 GT segments and 4 predicted segments. Matching rule: a predict
 | pred_2 ↔ gt_2 | 0.61 | TP |
 | pred_3 ↔ gt_3 | 0.40 | FP (IoU too low) + FN |
 | pred_4 ↔ (none) | — | FP |
+| (none) ↔ gt_4 | — | FN |
 
 $SQ = (0.82 + 0.61) / 2 = 0.715$, $RQ = 2 / (2 + 0.5×2 + 0.5×2) = 2/4 = 0.50$
 
@@ -559,9 +560,9 @@ For deployment on edge devices (autonomous vehicles, mobile), the following arch
 |---|---|---|---|
 | BiSeNet | 68.4 | 105 | Spatial + context paths in parallel |
 | BiSeNetV2 | 73.4 | 156 | Bilateral guided aggregation |
-| DDRNet-23 | 79.5 | 102 | Deep dual-resolution network |
-| STDC-Seg | 77.0 | 197 | Short-term dense concatenation |
-| SegFormer-B0 | 76.2 | ~48 | Lightweight MiT encoder |
+| DDRNet-23-slim | 77.4 | 102 | Deep dual-resolution network |
+| STDC2-Seg75 | 77.0 | 97 | Short-term dense concatenation |
+| SegFormer-B0 | 71.9 | ~48 | Lightweight MiT encoder |
 
 ---
 
@@ -702,7 +703,7 @@ Training on synthetic datasets (GTA5, SYNTHIA) and adapting to real data (Citysc
 | AdaptSegNet | 42.4 | Adversarial domain alignment |
 | ADVENT | 45.5 | Entropy adversarial training |
 | DAFormer | 68.3 | Transformer backbone + rare class sampling |
-| MIC | 71.4 | Masked image consistency |
+| MIC | 75.9 | Masked image consistency |
 
 ---
 

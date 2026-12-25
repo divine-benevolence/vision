@@ -44,7 +44,7 @@ $$\mathcal{L}_{DDPM} = E_{t, x_0, \epsilon}\left[\|\epsilon - \epsilon_\theta(\s
 
 ## Stable Diffusion: Latent Diffusion Models
 
-> **Planned content:** Key insight: diffusion in latent space (4× smaller) instead of pixel space. VQ-VAE encoder: `[B, 3, 512, 512]` → `[B, 4, 64, 64]` latent. U-Net diffusion in latent space. CLIP text encoder for text conditioning via cross-attention. Decoder: `[B, 4, 64, 64]` → `[B, 3, 512, 512]`. SDXL: two text encoders (CLIP-L + OpenCLIP-G), larger U-Net. SD3: DiT-based (transformer backbone).
+> **Planned content:** Key insight: diffusion in latent space (8× smaller per side in Stable Diffusion) instead of pixel space. VQ-VAE encoder: `[B, 3, 512, 512]` → `[B, 4, 64, 64]` latent. U-Net diffusion in latent space. CLIP text encoder for text conditioning via cross-attention. Decoder: `[B, 4, 64, 64]` → `[B, 3, 512, 512]`. SDXL: two text encoders (CLIP-L + OpenCLIP-G), larger U-Net. SD3: DiT-based (transformer backbone).
 
 > **📊 Planned diagram:** Stable Diffusion architecture — CLIP text encoder → text embeddings → U-Net (with cross-attention on text) operating on latent `[B, 4, 64, 64]` → VAE decoder → image.
 

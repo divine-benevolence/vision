@@ -22,7 +22,7 @@ title: "Chapter 40 — Foundation Models for Vision"
 
 ## DINOv2: Universal Visual Features (2023)
 
-> **Planned content:** Pre-training pipeline (covered in Ch. 35) — downstream performance here. Linear probing: 86.2% ImageNet top-1 (ViT-g). k-NN: 83.5% without fine-tuning. Segmentation: zero-shot semantic segmentation. Depth estimation: strong linear probe. Monocular depth: scale+shift MSE regression on frozen features. Universal feature extractor.
+> **Planned content:** Pre-training pipeline (covered in Ch. 35) — downstream performance here. Linear probing: 86.5% ImageNet top-1 (ViT-g). k-NN: 83.5% without fine-tuning. Segmentation: zero-shot semantic segmentation. Depth estimation: strong linear probe. Monocular depth: scale+shift MSE regression on frozen features. Universal feature extractor.
 
 > **📊 Planned diagram:** DINOv2 zero-shot capabilities — same frozen model linear probed for classification, segmentation, depth, retrieval.
 

@@ -39,7 +39,7 @@ y = conv(x)                        # [B=8, C_out=128, H=56, W=56]  (same padding
 
 ## Receptive Field
 
-> **Planned content:** The receptive field of a unit: which input pixels influence its output. Grows with depth. Stack of 3×3 convs: RF after L layers = `2L + 1`. A 7×7 conv = 3 stacked 3×3 convs but 3× more parameters. Effective receptive field vs. theoretical RF. Why deep narrow networks > shallow wide networks for CV.
+> **Planned content:** The receptive field of a unit: which input pixels influence its output. Grows with depth. Stack of 3×3 convs: RF after L layers = `2L + 1`. A 7×7 conv = 3 stacked 3×3 convs but 1.8× more parameters. Effective receptive field vs. theoretical RF. Why deep narrow networks > shallow wide networks for CV.
 
 > **📊 Planned diagram:** Receptive field growth — visualization of which input pixels affect a single neuron at depth 1, 2, 3 with 3×3 conv.
 

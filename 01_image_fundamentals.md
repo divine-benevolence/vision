@@ -921,7 +921,7 @@ def apply_homography(
 
 ### HDR Images and Tone Mapping
 
-Standard digital images are encoded in 8 bits per channel (256 levels), capturing roughly a **3-stop** (8:1) dynamic range. The real world can have **100,000:1** luminance ratios between shadows and highlights. **High Dynamic Range (HDR)** images use 16-bit or 32-bit floating-point per channel to capture this full range.
+Standard digital images are encoded in 8 bits per channel (256 levels), a ratio of at most 255:1 between the brightest and the darkest non-zero value if stored linearly, or about **8 stops**. The real world can have **100,000:1** luminance ratios between shadows and highlights. **High Dynamic Range (HDR)** images use 16-bit or 32-bit floating-point per channel to capture this full range.
 
 To display HDR on an SDR screen, **tone mapping** compresses the range:
 
